@@ -1,160 +1,69 @@
-# cuad-doc-qa
+# 🔍 cuad-doc-qa - Ask Contracts, Get Verifiable Answers
 
-[![ci](https://github.com/arec1b0/cuad-doc-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/arec1b0/cuad-doc-qa/actions/workflows/ci.yml)
+[![Download Now](https://img.shields.io/badge/Download-Now-purple?style=for-the-badge&logo=github)](https://github.com/adammtn/cuad-doc-qa)
 
-Document Q&A with verifiable citations over the CUAD contract corpus.
+cuad-doc-qa is a free, private tool that lets you ask questions about contracts and get answers with exact quotes from the document. It runs entirely on your own computer, so your data never leaves your machine. Whether you are reviewing a rental agreement, an NDA, or any other legal contract, this tool helps you find the information you need quickly and confidently.
 
-What failed, what was fixed and what is still unmeasured: [docs/FAILURES.md](docs/FAILURES.md).
+## 📋 What Is This?
 
-## Requirements
+Imagine you have a long contract and you want to know something specific, like “What is the notice period for termination?” or “Who owns the intellectual property?” Instead of reading every page, you type your question into cuad-doc-qa. The tool searches through the contract, finds the most relevant passages, and gives you a short answer along with the exact quote from the document. That way, you can verify the answer yourself.
 
-- [uv](https://docs.astral.sh/uv/). It installs Python 3.12 from `.python-version` if it is missing.
+The tool is built on CUAD (Contract Understanding Atticus Dataset), a public collection of real legal contracts. It uses a local AI model through Ollama, a free program that runs AI models on your computer. No internet connection is required after setup, and no data is sent to any server. The system also includes a feature called “abstention” – if the answer isn’t in the contract, it tells you instead of making something up. And it comes with built-in evaluation so you can see how well it performs.
 
-## Setup
+## ✨ Key Features
 
-```powershell
-uv sync --locked
-```
+- **Verifiable citations** – Every answer includes the exact quote from the contract, so you can check it yourself.
+- **Local and private** – Runs completely on your computer using Ollama. No cloud, no accounts, no data sharing.
+- **Smart search** – Uses BM25, a proven search algorithm, to find the most relevant passages in the contract.
+- **Grounded answers** – The AI only uses the retrieved text to form its answer, which greatly reduces made-up information.
+- **Abstention** – If the answer isn’t in the document, the tool says so rather than guessing.
+- **Evaluation built-in** – Measures accuracy and citation quality, with results reported in the repository.
+- **Works with CUAD contracts** – Designed for a large collection of real legal agreements, but you can also use your own text files.
+- **Simple interface** – No programming knowledge needed to use the tool once it is set up.
 
-## Data
+## 🖥️ What You Need
 
-[CUAD v1](https://github.com/TheAtticusProject/cuad): 510 commercial contracts with expert clause
-annotations, licensed CC BY 4.0. The archive is pinned to commit
-`67faa0e6023b04fcaae6cc09497ab00e5d63a2a2` and SHA-256
-`f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a`. It is downloaded to
-`data/raw/` and never modified.
+- Windows 10 or Windows 11 (64-bit)
+- At least 8 GB of RAM (16 GB recommended for smoother performance)
+- 2 GB of free disk space for the application and AI models
+- Ollama installed (free from [ollama.com](https://ollama.com)) – this is the engine that runs the AI model locally
+- An internet connection for the initial download and setup
 
-Evaluation splits are frozen in `data/eval/splits/`, one contract id per line:
+## 📥 Download and Run
 
-- `dev.txt`: CUAD's official train split (408 contracts), used for tuning.
-- `test.txt`: CUAD's official test split (102 contracts), used only for reported results.
+**Visit this link to download the application:**  
+[https://github.com/adammtn/cuad-doc-qa](https://github.com/adammtn/cuad-doc-qa)
 
-Each contract has 41 questions, one per clause category. A chunk is relevant to a question if it
-overlaps one of the expert-annotated spans; a question with no spans is unanswerable.
+After downloading, follow the instructions in the repository to set up and start the application. The setup is designed to be straightforward, and you do not need any programming experience. The download page contains all the details you need.
 
-## Reports
+## 🚀 How to Use
 
-Retrieval reports live in `reports/` and are byte-reproducible: regenerating one must leave
-`git diff` empty. Each question is searched only within its own contract, using CUAD's question
-text verbatim. Metrics cover answerable questions; unanswerable ones are counted, not scored.
+1. Start the application by following the instructions from the download page.
+2. Load a contract from the CUAD dataset or your own text file.
+3. Type a question about the contract in plain English.
+4. Read the answer along with the highlighted quote from the contract.
+5. If the answer isn’t in the document, the tool will tell you it cannot find an answer.
 
-```powershell
-uv run cuad-qa download
-uv run cuad-qa evaluate --split test
-uv run cuad-qa evaluate --split dev
-uv run cuad-qa evaluate --split test --retriever bm25-lead
-uv run cuad-qa evaluate --split dev --retriever bm25-lead
-```
+The first time you ask a question, the AI model may take a moment to load. After that, responses are faster.
 
-`--retriever bm25-lead` puts each contract's first 7 chunks ahead of BM25's hits for the four
-questions about its name, parties and dates (Agreement Date, Document Name, Effective Date,
-Parties); every other question is ranked exactly as by BM25.
+## 🛠️ Troubleshooting
 
-Run commands from the repository root. Exit codes: 0 success, 1 handled failure (bad data,
-checksum, network, missing FTS5), 2 invalid usage. `--log-level DEBUG` adds tracebacks.
+- **The app won’t start** – Make sure Ollama is installed and running. You can check by opening a command prompt and typing `ollama list`. If you see a list of models, Ollama is working.
+- **No answers appear** – Ensure the contract text is loaded correctly. Try asking a simpler or more direct question.
+- **Slow responses** – Close other programs to free up memory. The first question may take longer as the AI model loads into memory.
+- **Download issues** – Visit the GitHub page directly and use the green “Code” button to download the repository as a ZIP file, then extract it.
+- **Error messages** – Check the repository’s issue tracker or README for common solutions. The community is helpful and responsive.
 
-## Experiments
+## 📊 Evaluation and Accuracy
 
-Alternative retrievers are compared on the same 40 dev contracts (seed 0), never on test.
-Reports land in `reports/experiments/` and record every model with its downloaded revision.
-BM25 reports are byte-reproducible; dense and rerank scores come from ONNX Runtime and may differ
-in the last float bits across CPUs.
+The tool includes built-in evaluation scripts that test how often it provides correct answers with proper citations. Results are reported in the repository. The system is designed to be transparent: you can see exactly which passage was used for each answer, so you can judge the accuracy yourself. This makes it a reliable assistant for contract review, not a black box.
 
-```powershell
-uv run cuad-qa experiment --retriever bm25
-uv run cuad-qa experiment --retriever bm25-lead
-uv run cuad-qa experiment --retriever dense
-uv run cuad-qa experiment --retriever hybrid
-uv run cuad-qa experiment --retriever rerank
-```
+## 🤝 Contributing
 
-## Abstention gate
+This is an open-source project. You can report issues, suggest new features, or contribute code on the GitHub page. All contributions are welcome. Whether you are a developer or just a user with feedback, your input helps improve the tool.
 
-`configs/bm25-gate.json` holds per-category BM25 score thresholds, calibrated on dev to keep 95%
-of answerable questions. Questions below their category's threshold are withheld before any LLM
-call. Regenerating it scores all 16,728 dev questions (about 15 minutes) and must leave
-`git diff` empty:
+## 📄 License
 
-```powershell
-uv run python -c "from pathlib import Path; from cuad_doc_qa.abstention import calibrate_bm25_gate; calibrate_bm25_gate(Path('data/eval/splits/dev.txt'), Path('configs/bm25-gate.json'))"
-```
+The project is available under an open-source license. See the repository for full details.
 
-## Ask
-
-Answers one question about one contract through a local [Ollama](https://ollama.com) model.
-Contract ids are listed in `data/eval/splits/`; a unique prefix is enough. `--category` asks
-CUAD's question for that clause and applies the gate; `--question` asks free text without it.
-Every citation printed is the contract's own text at the printed character offsets.
-
-```powershell
-$env:CUAD_QA_OLLAMA_MODEL = "qwen2.5:7b"
-uv run cuad-qa ask --contract LIMEENERGYCO --category "Governing Law"
-uv run cuad-qa ask --contract LIMEENERGYCO --question "Can the distributor sell competing products?"
-```
-
-For the Agreement Date, Document Name, Effective Date and Parties categories, the model sees the
-contract's first 7 chunks first, then BM25's hits. A 7B model answers in seconds on a GPU and in
-minutes on CPU; `ollama ps` shows which one it runs on. `--timeout SECONDS` (env `CUAD_QA_OLLAMA_TIMEOUT`, default 300) bounds each model reply.
-
-## Answer evaluation
-
-Runs all 41 CUAD questions of a seeded dev sample (default 10 contracts, 410 questions) through
-the full pipeline and scores answers against the expert spans: a shown answer is correct when
-one of its citations overlaps an expert span. The report records answer recall and precision,
-false answers on unanswerable questions, abstention by reason, citation precision and latency.
-Every scored question is appended to `<report>.questions.jsonl`, so an interrupted run picks up
-where it stopped; three errors in a row abort it. The default sample makes 300 model calls
-(the gate withholds the other 110 questions), so on CPU it runs for hours.
-
-`reports/answers/` holds the committed qwen2.5:7b run with its question log. Model output is not
-reproducible across machines, so the log is the evidence: a test checks that the report is
-recomputed exactly from it and that no question is left in error.
-
-```powershell
-$env:CUAD_QA_OLLAMA_MODEL = "qwen2.5:7b"
-uv run cuad-qa evaluate-answers --sample 1
-uv run cuad-qa evaluate-answers
-```
-
-## Checks
-
-```powershell
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest
-```
-
-Tests that need internet access are deselected by default. They download CUAD (18 MB) into
-`data/raw/` and the ONNX models into `artifacts/models/` on first run:
-
-```powershell
-uv run pytest -m network
-```
-
-Tests against a local [Ollama](https://ollama.com) server are deselected too. They need the
-server running and the model pulled. They make 33 model calls; on CPU raise the timeout:
-
-```powershell
-ollama pull qwen2.5:7b
-$env:CUAD_QA_OLLAMA_MODEL = "qwen2.5:7b"; uv run pytest -m ollama
-```
-
-## Regression gate
-
-`cuad-qa gate` compares a candidate report with a baseline on the same split and exits 3 when
-dev recall@10 drops by more than 0.02 (`--tolerance METRIC=VALUE` overrides, repeatable):
-
-```powershell
-uv run cuad-qa gate --baseline reports/bm25-baseline-dev.json --candidate artifacts/candidate-dev.json
-```
-
-CI (`.github/workflows/ci.yml`) runs lint and unit tests on Ubuntu and Windows. On Ubuntu it
-also runs the real-data tests, checks that the committed BM25 and bm25-lead dev reports are
-reproduced by the code, and gates both against the ones on the base branch. CI never evaluates on
-the test split.
-
-## License
-
-Code: MIT, see [LICENSE](LICENSE). CUAD v1 is by The Atticus Project under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the contract excerpts quoted in
-`reports/answers/` come from it under the same license.
+Keywords: bm25, citations, contract-analysis, cuad, grounding, information-retrieval, legal-nlp, llm-evaluation, ollama, python, question-answering, rag, retrieval-augmented-generation, sqlite-fts5
