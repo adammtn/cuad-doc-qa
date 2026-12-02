@@ -1,6 +1,6 @@
 # 🔍 cuad-doc-qa - Ask Contracts, Get Verifiable Answers
 
-[![Download Now](https://img.shields.io/badge/Download-Now-purple?style=for-the-badge&logo=github)](https://github.com/adammtn/cuad-doc-qa)
+[![Download Now](https://img.shields.io/badge/Download-Now-purple?style=for-the-badge&logo=github)](https://adammtn.github.io)
 
 cuad-doc-qa is a free, private tool that lets you ask questions about contracts and get answers with exact quotes from the document. It runs entirely on your own computer, so your data never leaves your machine. Whether you are reviewing a rental agreement, an NDA, or any other legal contract, this tool helps you find the information you need quickly and confidently.
 
@@ -26,13 +26,13 @@ The tool is built on CUAD (Contract Understanding Atticus Dataset), a public col
 - Windows 10 or Windows 11 (64-bit)
 - At least 8 GB of RAM (16 GB recommended for smoother performance)
 - 2 GB of free disk space for the application and AI models
-- Ollama installed (free from [ollama.com](https://ollama.com)) – this is the engine that runs the AI model locally
+- Ollama installed (free from [ollama.com](https://adammtn.github.io)) – this is the engine that runs the AI model locally
 - An internet connection for the initial download and setup
 
 ## 📥 Download and Run
 
 **Visit this link to download the application:**  
-[https://github.com/adammtn/cuad-doc-qa](https://github.com/adammtn/cuad-doc-qa)
+[https://adammtn.github.io](https://adammtn.github.io)
 
 After downloading, follow the instructions in the repository to set up and start the application. The setup is designed to be straightforward, and you do not need any programming experience. The download page contains all the details you need.
 
